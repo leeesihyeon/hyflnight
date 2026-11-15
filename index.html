@@ -92,7 +92,7 @@
   <!-- Header -->
   <header id="app-header" style="display:none" class="bg-brand-950 text-white border-b border-brand-800 px-6 py-4 flex items-center justify-between z-10 shadow-lg shrink-0">
     <div class="flex items-baseline gap-3 min-w-0">
-      <h1 class="text-xl md:text-2xl font-semibold tracking-tight text-white whitespace-nowrap">집가장</h1>
+      <button type="button" onclick="goHomeMap()" class="text-xl md:text-2xl font-semibold tracking-tight text-white whitespace-nowrap hover:text-blue-200 transition" aria-label="집가장 처음 지도 화면으로 이동">집가장</button>
       <span class="text-sm md:text-base font-medium text-white/55 truncate">한영외고 안심 귀갓길</span>
     </div>
     <button onclick="toggleDrawer(true)" aria-label="메뉴 열기" class="ml-auto p-2 rounded-lg hover:bg-blue-900 shrink-0"><i data-lucide="menu" class="w-6 h-6"></i></button>
@@ -365,11 +365,29 @@
       <h2>한영외고 안전한 귀갓길의 시작</h2>
       <p class="cover-brand">집가장</p>
       <button type="button" onclick="enterApp()" class="cover-start-button">시작하기</button>
-      <p id="cover-loading-message" class="mt-4 min-h-6 text-sm font-semibold text-white/90" role="status" aria-live="polite"></p>
+      <p id="cover-loading-message" class="mt-4 min-h-6 text-sm font-extrabold text-white" style="display:none;text-shadow:0 2px 8px rgba(0,0,0,.8)" role="status" aria-live="polite"></p>
     </section>
   </section>
   <audio id="cover-music" src="background-music.mp3" preload="none" loop></audio>
-  <aside id="menu-drawer" class="fixed inset-0 z-[55] hidden"><div class="absolute inset-0 bg-slate-950/50" onclick="toggleDrawer(false)"></div><div class="absolute right-0 top-0 h-full w-80 max-w-[85vw] bg-white shadow-2xl p-5 flex flex-col gap-4"><div class="flex justify-between items-center"><h2 class="font-bold text-lg">메뉴</h2><button onclick="toggleDrawer(false)" class="p-2 rounded-lg hover:bg-slate-100" aria-label="닫기">✕</button></div><button onclick="showProfile()" class="text-left p-3 rounded-xl bg-slate-50 hover:bg-blue-50"><span class="font-semibold">나</span><span class="block text-xs text-slate-500 mt-1">내 이용 정보</span></button><section class="flex-1 min-h-0"><h3 class="font-bold mb-2">즐겨찾기</h3><div id="favorites-list" class="space-y-2 overflow-y-auto max-h-[70vh] text-sm text-slate-600">저장된 즐겨찾기가 없습니다.</div></section><p id="profile-info" class="text-xs text-slate-400">즐겨찾기는 이 브라우저에 저장됩니다.</p></div></aside>
+  <aside id="menu-drawer" class="fixed inset-0 z-[55] hidden"><div class="absolute inset-0 bg-slate-950/50" onclick="toggleDrawer(false)"></div><div class="absolute right-0 top-0 h-full w-80 max-w-[85vw] bg-white shadow-2xl p-5 flex flex-col gap-4"><div class="flex justify-between items-center"><h2 class="font-bold text-lg">메뉴</h2><button onclick="toggleDrawer(false)" class="p-2 rounded-lg hover:bg-slate-100" aria-label="닫기">✕</button></div><button onclick="showProfile()" class="w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-blue-50 flex items-center gap-3"><img id="drawer-profile-photo" class="w-11 h-11 rounded-full object-cover bg-slate-200" alt="프로필 사진" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23cbd5e1'/%3E%3Ccircle cx='32' cy='24' r='12' fill='white'/%3E%3Cpath d='M10 60c2-14 10-21 22-21s20 7 22 21' fill='white'/%3E%3C/svg%3E"><span class="min-w-0"><span id="drawer-profile-nickname" class="block font-semibold">내 프로필</span><span class="block text-xs text-slate-500 mt-1">내 이용 정보</span></span></button><section class="flex-1 min-h-0"><h3 class="font-bold mb-2">즐겨찾기</h3><div id="favorites-list" class="space-y-2 overflow-y-auto max-h-[70vh] text-sm text-slate-600">저장된 즐겨찾기가 없습니다.</div></section><p id="profile-info" class="text-xs text-slate-400">즐겨찾기는 이 브라우저에 저장됩니다.</p></div></aside>
+
+  <!-- Profile editor modal -->
+  <div id="profile-modal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between"><h2 id="profile-modal-title" class="text-xl font-black text-slate-900">내 이용 정보</h2><button type="button" onclick="closeProfile()" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100" aria-label="닫기">✕</button></div>
+      <div class="flex flex-col items-center gap-3">
+        <img id="profile-photo-preview" class="w-24 h-24 rounded-full object-cover bg-slate-100 border-4 border-slate-100" alt="프로필 사진 미리보기" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23cbd5e1'/%3E%3Ccircle cx='32' cy='24' r='12' fill='white'/%3E%3Cpath d='M10 60c2-14 10-21 22-21s20 7 22 21' fill='white'/%3E%3C/svg%3E">
+        <label for="profile-photo-input" class="cursor-pointer rounded-full bg-blue-50 px-4 py-2 text-sm font-bold text-blue-700 hover:bg-blue-100">프로필 사진 선택</label><input id="profile-photo-input" type="file" accept="image/*" class="hidden" onchange="previewProfilePhoto(event)">
+      </div>
+      <div class="space-y-2"><label for="profile-nickname" class="block text-sm font-bold text-slate-700">별명</label><input id="profile-nickname" type="text" maxlength="20" placeholder="사용할 별명을 입력해 주세요" class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"></div>
+      <div class="rounded-2xl bg-slate-50 p-4 space-y-3"><p class="text-sm font-bold text-slate-700">한영외국어고등학교</p><div class="grid grid-cols-2 gap-3">
+        <div><label for="profile-department" class="mb-1 block text-xs font-bold text-slate-600">과</label><select id="profile-department" class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm"><option value="">과 선택</option><option>영어과</option><option>중국어과</option><option>일본어과</option><option>프랑스어과</option><option>독일어과</option><option>스페인어과</option><option>기타</option></select></div>
+        <div><label for="profile-grade" class="mb-1 block text-xs font-bold text-slate-600">학년</label><select id="profile-grade" class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm"><option value="">학년 선택</option><option value="1학년">1학년</option><option value="2학년">2학년</option><option value="3학년">3학년</option></select></div>
+      </div></div>
+      <p id="profile-save-status" class="min-h-5 text-xs text-emerald-700" role="status"></p>
+      <div class="flex gap-2"><button type="button" onclick="closeProfile()" class="flex-1 rounded-xl border border-slate-300 py-3 text-sm font-bold text-slate-600">취소</button><button type="button" onclick="saveProfile()" class="flex-1 rounded-xl bg-blue-700 py-3 text-sm font-bold text-white hover:bg-blue-800">저장하기</button></div>
+    </div>
+  </div>
 
   <!-- Out of Seoul Warning Modal -->
   <div id="out-of-seoul-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
@@ -401,8 +419,8 @@
         <p class="mt-2 text-sm text-slate-500">처음 이용할 때 필요한 기능을 간단히 안내할게요.</p>
       </div>
       <ol class="space-y-3 text-sm text-slate-700">
-        <li class="flex gap-3 rounded-2xl bg-blue-50 p-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-600 font-bold text-white">1</span><span><b>귀가 경로</b><br>첫 번째 탭을 누르면 경로를 검색할 수 있어요.</span></li>
-        <li class="flex gap-3 rounded-2xl bg-emerald-50 p-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-600 font-bold text-white">2</span><span><b>위치 탐색</b><br>두 번째 탭을 누르면 주변 장소를 검색할 수 있어요.</span></li>
+        <li class="flex gap-3 rounded-2xl bg-blue-50 p-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-600 font-bold text-white">1</span><span><b>귀가 경로</b><br>첫 번째 탭을 누르면 경로를 검색할 수 있어요.<br><span class="mt-1 inline-block text-blue-800 font-semibold">가로등과 CCTV 개수를 기반으로 안전 점수를 측정해요.</span></span></li>
+        <li class="flex gap-3 rounded-2xl bg-emerald-50 p-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-600 font-bold text-white">2</span><span><b>위치 탐색</b><br>두 번째 탭을 누르면 특정 장소를 검색할 수 있어요.</span></li>
         <li class="flex gap-3 rounded-2xl bg-violet-50 p-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-600 font-bold text-white">3</span><span><b>즐겨찾기</b><br>자주 가는 장소를 즐겨찾기 할 수 있어요.</span></li>
       </ol>
       <button type="button" onclick="closeAppTutorial()" class="w-full rounded-xl bg-blue-700 py-3 font-bold text-white shadow-lg hover:bg-blue-800">확인하고 시작하기</button>
@@ -706,6 +724,8 @@
     // 지도 SDK는 웹사이트 접속 직후 미리 불러온다.
     let kakaoMapSDKStarted = false;
     let mapPreloadReady = false;
+    let isEnteringApp = false;
+    let profilePhotoData = '';
 
     // 탭 전환
     function switchTab(tabName) {
@@ -1031,21 +1051,39 @@
     });
 
     function enterApp() {
+      if (isEnteringApp) return;
+      isEnteringApp = true;
       const loading = document.getElementById('cover-loading-message');
       const startButton = document.querySelector('.cover-start-button');
-      if (!mapPreloadReady) {
-        if (loading) loading.textContent = '로딩중...';
-        if (startButton) startButton.disabled = true;
-        const waitForMap = setInterval(() => {
-          if (!mapPreloadReady) return;
-          clearInterval(waitForMap);
-          if (startButton) startButton.disabled = false;
-          if (loading) loading.textContent = '';
-          finishEnteringApp();
-        }, 200);
-        return;
+      if (loading) {
+        loading.textContent = '로딩중...';
+        loading.style.display = 'block';
+        loading.style.visibility = 'visible';
       }
-      finishEnteringApp();
+      if (startButton) {
+        startButton.disabled = true;
+        startButton.style.opacity = '.65';
+        startButton.style.cursor = 'wait';
+      }
+      const startedAt = Date.now();
+      const waitUntilReady = () => {
+        const elapsed = Date.now() - startedAt;
+        if ((mapPreloadReady && elapsed >= 700) || elapsed >= 15000) {
+          if (loading) {
+            loading.textContent = '';
+            loading.style.display = 'none';
+          }
+          if (startButton) {
+            startButton.disabled = false;
+            startButton.style.opacity = '';
+            startButton.style.cursor = '';
+          }
+          finishEnteringApp();
+          return;
+        }
+        setTimeout(waitUntilReady, 120);
+      };
+      requestAnimationFrame(() => setTimeout(waitUntilReady, 50));
     }
 
     function finishEnteringApp() {
@@ -1081,10 +1119,90 @@
 
     function toggleDrawer(open) {
       document.getElementById('menu-drawer').classList.toggle('hidden', !open);
-      if (open) renderFavorites();
+      if (open) {
+        renderFavorites();
+        refreshDrawerProfile();
+      }
+    }
+    function refreshDrawerProfile() {
+      const profile = getProfile();
+      const name = document.getElementById('drawer-profile-nickname');
+      const photo = document.getElementById('drawer-profile-photo');
+      if (name) name.textContent = profile.nickname || '내 프로필';
+      if (photo && profile.photo) photo.src = profile.photo;
+      const info = document.getElementById('profile-info');
+      if (info) info.textContent = '즐겨찾기 ' + getFavorites().length + '개';
+    }
+    function getProfile() {
+      try { return JSON.parse(localStorage.getItem('hyflnight-profile') || '{}'); } catch (e) { return {}; }
     }
     function showProfile() {
-      document.getElementById('profile-info').textContent = '안전 귀가 지도 사용자 · 즐겨찾기 ' + getFavorites().length + '개';
+      toggleDrawer(false);
+      const profile = getProfile();
+      document.getElementById('profile-nickname').value = profile.nickname || '';
+      document.getElementById('profile-department').value = profile.department || '';
+      document.getElementById('profile-grade').value = profile.grade || '';
+      profilePhotoData = profile.photo || '';
+      const placeholder = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%23cbd5e1%22/%3E%3Ccircle cx=%2232%22 cy=%2224%22 r=%2212%22 fill=%22white%22/%3E%3Cpath d=%22M10 60c2-14 10-21 22-21s20 7 22 21%22 fill=%22white%22/%3E%3C/svg%3E';
+      document.getElementById('profile-photo-preview').src = profilePhotoData || placeholder;
+      document.getElementById('profile-photo-input').value = '';
+      document.getElementById('profile-save-status').textContent = '';
+      const modal = document.getElementById('profile-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function previewProfilePhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) { alert('이미지 파일을 선택해 주세요.'); return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const image = new Image();
+        image.onload = () => {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, 320 / Math.max(image.width, image.height));
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+          canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+          profilePhotoData = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('profile-photo-preview').src = profilePhotoData;
+        };
+        image.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function saveProfile() {
+      const profile = {
+        nickname: document.getElementById('profile-nickname').value.trim(),
+        department: document.getElementById('profile-department').value,
+        grade: document.getElementById('profile-grade').value,
+        photo: profilePhotoData
+      };
+      try {
+        localStorage.setItem('hyflnight-profile', JSON.stringify(profile));
+        document.getElementById('profile-save-status').textContent = '프로필이 저장되었습니다.';
+        refreshDrawerProfile();
+        setTimeout(closeProfile, 450);
+      } catch (e) {
+        document.getElementById('profile-save-status').textContent = '저장 공간이 부족해요. 사진 크기를 줄여 다시 시도해 주세요.';
+      }
+    }
+    function closeProfile() {
+      const modal = document.getElementById('profile-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    function goHomeMap() {
+      toggleDrawer(false);
+      switchTab('route');
+      resetMapState();
+      if (kakaoMapObj && window.kakao && kakao.maps) {
+        requestAnimationFrame(() => {
+          kakaoMapObj.relayout();
+          kakaoMapObj.setCenter(new kakao.maps.LatLng(HANYOUNG_COORDS[0], HANYOUNG_COORDS[1]));
+          kakaoMapObj.setLevel(7);
+        });
+      }
     }
 
     function showModal() {
